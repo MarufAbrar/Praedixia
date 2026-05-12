@@ -4,6 +4,7 @@ use App\Livewire\Auth\DashboardRedirect;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Logout;
 use App\Livewire\Auth\Register;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -34,5 +35,10 @@ Route::middleware('auth')->group(function () {
     });
 });
 
-// Logout route
-Route::post('/logout', Logout::class, 'logout')->name('logout');
+// Logout route - Make sure this exists
+Route::post('/logout', function () {
+    Auth::logout();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
+    return redirect('/');
+})->name('logout');
