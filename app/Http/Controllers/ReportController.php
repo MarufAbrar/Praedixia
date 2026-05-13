@@ -4,14 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Report;
+use App\Models\Alert;
 use Illuminate\Support\Facades\Auth;
+use App\Services\RiskEngineService;
 
 class ReportController extends Controller
 {
-    public function create()
-    {
-        return view('reports.create');
-    }
+    // List all reports for the logged-in CHW
     public function index(Request $request)
     {
         $query = Report::where('chw_name', Auth::user()->name);
@@ -46,19 +45,19 @@ class ReportController extends Controller
             ->distinct()
             ->pluck('location');
 
-        return view('reports.index', compact('reports', 'locations'));
+        return view('chw.reports.index', compact('reports', 'locations'));
     }
 
-    public function show($id)
+    // Show create report form
+    public function create()
     {
-        $report = Report::where('id', $id)
-            ->where('chw_name', Auth::user()->name)
-            ->firstOrFail();
-
-        return view('reports.show', compact('report'));
+        return view('chw.reports.create');
     }
-    public function store(Request $request)
+
+    // Store a new report with Risk Engine integration
+    public function store(Request $request, RiskEngineService $riskEngine)
     {
+        // Validation rules
         $request->validate([
             'location' => 'required|in:Amhara,Oromia,SNNPR,Tigray',
             'symptoms' => 'required|array|min:1',
@@ -69,17 +68,22 @@ class ReportController extends Controller
         ], [
             'symptoms.required' => 'Please select at least one symptom.',
             'symptoms.min' => 'Please select at least one symptom.',
+            'location.required' => 'Please select a location.',
+            'cases.min' => 'Cases must be at least 1.',
+            'image.max' => 'Image must be less than 5MB.',
         ]);
 
+        // Handle image upload
         $imagePath = null;
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('report-images', 'public');
         }
 
-        // Convert symptoms array to comma-separated string for storage
+        // Convert symptoms array to comma-separated string
         $symptomsString = implode(', ', $request->symptoms);
 
-        Report::create([
+        // Create the report
+        $report = Report::create([
             'location' => $request->location,
             'symptom' => $symptomsString,
             'cases' => $request->cases,
@@ -88,6 +92,35 @@ class ReportController extends Controller
             'image_path' => $imagePath,
         ]);
 
-        return redirect()->route('chw.dashboard')->with('success', 'Report submitted successfully! Thank you for protecting your community.');
+        // Run AI Risk Detection Engine after report is created
+        // This will analyze the new report along with existing reports and climate data
+        try {
+            $riskEngine->evaluateReports($report);
+
+            // Check if any alerts were created for this location
+            $pendingAlerts = Alert::where('location', $request->location)
+                ->where('status', 'pending')
+                ->count();
+
+            if ($pendingAlerts > 0) {
+                session()->flash('warning', "⚠️ Alert triggered! Health officials have been notified. Alert ID: Check dashboard.");
+            }
+        } catch (\Exception $e) {
+            // Log error but don't break the report submission
+            \Log::error('Risk Engine failed: ' . $e->getMessage());
+        }
+
+        return redirect()->route('chw.reports.index')
+            ->with('success', 'Report submitted successfully! Thank you for protecting your community.');
+    }
+
+    // Show single report details
+    public function show($id)
+    {
+        $report = Report::where('id', $id)
+            ->where('chw_name', Auth::user()->name)
+            ->firstOrFail();
+
+        return view('chw.reports.show', compact('report'));
     }
 }

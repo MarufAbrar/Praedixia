@@ -19,7 +19,7 @@
                 <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Reports</h1>
                 <p class="text-gray-500 mt-1 text-sm">View and manage all your community health reports</p>
             </div>
-            <a href="{{ route('reports.create') }}"
+            <a href="{{ route('chw.reports.create') }}"
                class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition-all duration-200 shadow-sm hover:shadow-md">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
@@ -97,14 +97,14 @@
                     <span class="text-sm font-medium text-gray-700">Filters</span>
                 </div>
                 @if(request()->anyFilled(['search', 'location', 'symptom']))
-                    <a href="{{ route('reports.index') }}" class="text-xs text-primary hover:text-primary-dark transition">
+                    <a href="{{ route('chw.reports.index') }}" class="text-xs text-primary hover:text-primary-dark transition">
                         Clear all filters
                     </a>
                 @endif
             </div>
         </div>
         <div class="p-6">
-            <form method="GET" action="{{ route('reports.index') }}" class="space-y-4">
+            <form method="GET" action="{{ route('chw.reports.index') }}" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <!-- Search -->
                     <div class="relative">
@@ -206,7 +206,7 @@
                                 <div class="text-xs text-gray-400">{{ $report->created_at->diffForHumans() }}</div>
                              </td>
                             <td class="px-6 py-4 text-right">
-                                <a href="{{ route('reports.show', $report->id) }}"
+                                <a href="{{ route('chw.reports.show', $report->id) }}"
                                    class="inline-flex items-center text-sm font-medium text-primary hover:text-primary-dark transition group-hover:underline">
                                     View
                                     <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -237,7 +237,7 @@
                     {{ request()->anyFilled(['search', 'location', 'symptom']) ? 'Try adjusting your filters' : 'Get started by submitting your first report' }}
                 </p>
                 @if(!request()->anyFilled(['search', 'location', 'symptom']))
-                    <a href="{{ route('reports.create') }}" class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition">
+                    <a href="{{ route('chw.reports.create') }}" class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark transition">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
                         </svg>

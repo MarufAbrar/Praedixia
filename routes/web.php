@@ -30,8 +30,8 @@ Route::middleware('auth')->group(function () {
         })->name('dashboard');
 
         // Report routes
-        // Route::get('/reports/create', ReportForm::class)->name('reports.create');
-        // Route::get('/reports', ReportsList::class)->name('reports.index');
+        // Route::get('/reports/create', ReportForm::class)->name('chw.reports.create');
+        // Route::get('/reports', ReportsList::class)->name('chw.reports.index');
     });
 
 
@@ -43,10 +43,10 @@ Route::middleware('auth')->group(function () {
     });
 });
 Route::middleware('role:chw')->group(function () {
-    Route::get('/chw/reports', [ReportController::class, 'index'])->name('reports.index');
-    Route::get('/chw/reports/create', [ReportController::class, 'create'])->name('reports.create');
+    Route::get('/chw/reports', [ReportController::class, 'index'])->name('chw.reports.index');
+    Route::get('/chw/reports/create', [ReportController::class, 'create'])->name('chw.reports.create');
     Route::post('/chw/reports', [ReportController::class, 'store'])->name('reports.store');
-    Route::get('/chw/reports/{id}', [ReportController::class, 'show'])->name('reports.show');
+    Route::get('/chw/reports/{id}', [ReportController::class, 'show'])->name('chw.reports.show');
 });
 // Logout route - Make sure this exists
 Route::post('/logout', function () {

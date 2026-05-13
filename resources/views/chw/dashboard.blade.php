@@ -89,7 +89,7 @@
         <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <h2 class="font-semibold text-gray-800 mb-4">Quick Actions</h2>
             <div class="space-y-3">
-                <a href="{{ route('reports.create') }}" class="flex items-center justify-between p-3 bg-primary/5 rounded-xl hover:bg-primary/10 transition group">
+                <a href="{{ route('chw.reports.create') }}" class="flex items-center justify-between p-3 bg-primary/5 rounded-xl hover:bg-primary/10 transition group">
                     <div class="flex items-center space-x-3">
                         <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                             <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
