@@ -43,9 +43,11 @@ Route::middleware('auth')->group(function () {
     });
 });
 Route::middleware('role:chw')->group(function () {
-        Route::get('/chw/reports/create', [ReportController::class, 'create'])->name('reports.create');
-        Route::post('/chw/reports', [ReportController::class, 'store'])->name('reports.store');
-    });
+    Route::get('/chw/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/chw/reports/create', [ReportController::class, 'create'])->name('reports.create');
+    Route::post('/chw/reports', [ReportController::class, 'store'])->name('reports.store');
+    Route::get('/chw/reports/{id}', [ReportController::class, 'show'])->name('reports.show');
+});
 // Logout route - Make sure this exists
 Route::post('/logout', function () {
     Auth::logout();
