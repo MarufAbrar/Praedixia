@@ -23,6 +23,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             DemoUsersSeeder::class,
             ClimateDataSeeder::class,  // Add this line
+            ReportSeeder::class,         
         ]);
     }
 }
