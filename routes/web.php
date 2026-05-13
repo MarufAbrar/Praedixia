@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Official\DashboardController;
 use App\Http\Controllers\ReportController;
 use App\Livewire\Auth\DashboardRedirect;
 use App\Livewire\Auth\Login;
@@ -47,6 +48,14 @@ Route::middleware('role:chw')->group(function () {
     Route::get('/chw/reports/create', [ReportController::class, 'create'])->name('chw.reports.create');
     Route::post('/chw/reports', [ReportController::class, 'store'])->name('reports.store');
     Route::get('/chw/reports/{id}', [ReportController::class, 'show'])->name('chw.reports.show');
+});
+// Official routes
+Route::middleware('role:official')->prefix('official')->name('official.')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::get('/alerts', [DashboardController::class, 'alerts'])->name('alerts');
+    Route::get('/alerts/{id}', [DashboardController::class, 'showAlert'])->name('alerts.show');
+    Route::post('/alerts/{id}/verify', [DashboardController::class, 'verifyAlert'])->name('alerts.verify');
+    Route::post('/alerts/{id}/dismiss', [DashboardController::class, 'dismissAlert'])->name('alerts.dismiss');
 });
 // Logout route - Make sure this exists
 Route::post('/logout', function () {
